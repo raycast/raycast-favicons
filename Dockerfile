@@ -29,6 +29,9 @@ RUN node esbuild.config.js \
 
 FROM node:${NODE_VERSION}-trixie-slim
 WORKDIR /app
+# The deploy workflows set APT_REFRESH to the build date, which rebuilds the apt-get upgrade below
+# at least once a day instead of restoring it from the layer cache.
+ARG APT_REFRESH
 RUN apt-get update -qq \
   && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y --no-install-recommends \
   && rm -rf /var/lib/apt/lists/* \
