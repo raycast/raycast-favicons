@@ -17,7 +17,7 @@
 #     vulnerabilities Inspector reports, and the runtime stage runs `apt-get upgrade` so
 #     security updates published after the base image was built (zlib, for one) land.
 
-ARG NODE_VERSION=22.23.5
+ARG NODE_VERSION=22.24.0
 
 FROM node:${NODE_VERSION}-trixie-slim AS build
 WORKDIR /app
